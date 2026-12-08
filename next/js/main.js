@@ -53,15 +53,8 @@
   }
 
   /* ---------- logo particle buttons ---------- */
-  // Default (Final Beta 1): Quinten's original QB1 RACING logo (assets/logo-original/), traced logo as fallback.
-  var LOGO_SOURCES = ["assets/logo-original/qb1-racing-original.png", "assets/logo.svg", "assets/logo-placeholder.svg"];
-  // Comparison-only switch: ?logo=traced shows the old auto-traced logo.
-  if (qs.get("logo") === "traced") {
-    LOGO_SOURCES = ["assets/logo.svg", "assets/logo-placeholder.svg"];
-    var hl = document.getElementById("heroLogo"), hi = hl && hl.querySelector(".hero-logo-img");
-    if (hi) { hi.src = LOGO_SOURCES[0]; hi.width = 2664; hi.height = 680; }
-    if (hl) hl.style.aspectRatio = "2664 / 680";
-  }
+  // Main hero mark (Dec 2026): "Quinten Bossche" lettering, sampled from the hi-res PNG rendered from his vector PDF.
+  var LOGO_SOURCES = ["assets/name/quinten-bossche-name-2667.png", "assets/name/quinten-bossche-name.svg"];
   var fxs = [];
   var heroEl = document.getElementById("heroLogo");
   function heroStatic() { if (heroEl) heroEl.classList.remove("fx-ready"); } // fall back to the plain <img>
@@ -74,7 +67,7 @@
         if (!cv) return;
         var hfx;
         if (window.HeroFX) {
-          hfx = new window.HeroFX(cv, img, { bleedFX: 0.40 / 1.80, bleedFY: 1.30 / 3.60 });
+          hfx = new window.HeroFX(cv, img, { bleedFX: 0.40 / 1.80, bleedFY: 1.30 / 3.60, rim: false, sampleQ: 3 });
           window.HeroFX.bind(heroEl, hfx, heroEl.closest(".hero") || heroEl);
         } else {
           hfx = new window.LogoFX(cv, img, { bleedFX: 0.40 / 1.80, bleedFY: 1.30 / 3.60 });
@@ -85,19 +78,8 @@
         window.QB1_heroFX = hfx;
       } catch (err) { heroStatic(); if (window.console) console.warn("hero fx disabled:", err); }
     }).catch(heroStatic);
-    // Header name lettering (vector from Quinten's PDF): same Igloo-style particle effect as the logo, sampled at 3x for the thin script
-    var nameEl = document.getElementById("nameLogo");
-    if (nameEl && window.HeroFX && window.LogoFX) {
-      window.LogoFX.loadLogo(["assets/name/quinten-bossche-name-2667.png", "assets/name/quinten-bossche-name.svg"]).then(function (nimg) {
-        if (!nimg) return;
-        try {
-          var ncv = nameEl.querySelector("canvas.hero-fx");
-          var nfx = new window.HeroFX(ncv, nimg, { bleedFX: 0.40 / 1.80, bleedFY: 1.30 / 3.60, rim: false, sampleQ: 3 });
-          window.HeroFX.bind(nameEl, nfx, nameEl.closest(".hero") || nameEl);
-          fxs.push(nfx); nameEl.classList.add("fx-ready"); window.QB1_nameFX = nfx;
-        } catch (err) { nameEl.classList.remove("fx-ready"); if (window.console) console.warn("name fx disabled:", err); }
-      });
-    }
+    // Dec 2026: the "Quinten Bossche" name lettering (vector from his PDF) replaced the QB1 Racing logo as the main hero mark.
+    // Same Igloo-style particle effect; sampled at 3x for the thin script. QB1 Racing logo now sits static in the Team box.
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { fxs.forEach(function (f) { try { f.resize(); } catch (e) {} }); }, 150); });
   }
   // On touch, let the scatter play briefly before scrolling to the section.

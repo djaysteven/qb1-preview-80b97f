@@ -504,3 +504,28 @@ html{background:#0B0B14}
   .hon-world dd,.hon-eu dd{flex-wrap:nowrap}
   .hon dd b{padding:8px 12px}
 }
+
+/* ===== Dec 2026 · correction (v21): name lettering is the main hero mark (replaces the QB1 Racing logo) ===== */
+.hero-center .name-logo{width:min(80vw,760px)}
+.hero-center>.wordmark{margin:0;gap:clamp(16px,2.6vh,28px)}
+.hero-center .wm-num{font-size:clamp(40px,5.4vw,74px);letter-spacing:.02em;text-shadow:0 0 2px rgba(0,0,0,.9),0 3px 10px rgba(0,0,0,.8),0 6px 30px rgba(0,0,0,.7)}
+.hero-center>.kicker{margin-top:clamp(-4px,-0.4vh,0px);font-size:clamp(13px,1.4vw,17px);letter-spacing:.34em}
+.hero-center>.logo-nav{margin-top:clamp(10px,2.4vh,26px)}
+@media (max-width:640px){
+  .hero-center .name-logo{width:min(90vw,440px)}
+  .hero-center>.wordmark{gap:22px}
+  .hero-center .wm-num{font-size:clamp(46px,12.5vw,58px)}
+  .hero-center>.kicker{font-size:13px;letter-spacing:.32em}
+  .hero-center>.logo-nav{margin-top:26px}
+}
+/* QB1 Racing logo, now in the Team box (static, tasteful) */
+.team-logo{display:block;width:min(290px,80%);height:auto;margin:2px auto 4px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+/* v21b: bigger, more logo-like presence for the name mark */
+.hero-center .name-logo{width:min(72vw,960px)}
+.hero-center>.wordmark{gap:clamp(20px,3.2vh,36px)}
+.hero-center .wm-num{font-size:clamp(44px,6vw,84px)}
+@media (max-width:640px){
+  .hero-center .name-logo{width:min(94vw,460px)}
+  .hero-center>.wordmark{gap:26px}
+  .hero-center .wm-num{font-size:clamp(50px,14vw,64px)}
+}
