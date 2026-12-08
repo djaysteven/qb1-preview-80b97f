@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" as="image" href="media/draft-winning-reel-poster-1080p.jpg" media="(orientation: landscape)">
 <link rel="preload" as="image" href="media/draft-winning-reel-poster-720x1280.jpg" media="(orientation: portrait)">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 </head>
 <body>
 <a class="skip" href="#racing">Skip to content</a>
@@ -50,9 +50,8 @@
            onerror="this.onerror=null;this.src='assets/logo.svg'">
       <canvas class="fx hero-fx" aria-hidden="true"></canvas>
     </div>
-    <h1 class="wordmark"><span class="wm-name">Quinten Bossche</span> <span class="wm-num">#98</span></h1>
-    <p class="kicker">FACTORY SKI F16 RACER · BELGIUM</p>
-    <p class="hero-stat"><strong>Multiple World Champion. 2026 season: 15 races, 15 wins.</strong> His best season yet. UIM-ABP World Champion 2017 · 2024 · 2026, around 20 world titles.</p>
+    <h1 class="wordmark"><span class="sr-only">Quinten Bossche</span><span class="hero-logo name-logo" id="nameLogo" aria-hidden="true"><img class="hero-logo-img wm-art" src="assets/name/quinten-bossche-name.svg" alt="" width="889" height="166"><canvas class="fx hero-fx" aria-hidden="true"></canvas></span><span class="wm-num" aria-label="number 98">#98</span></h1>
+    <p class="kicker">Professional Jetski Racer</p>
 
     <nav class="logo-nav" aria-label="Sections">
       <ul>
@@ -71,32 +70,42 @@
     <div class="wrap">
       <p class="eyebrow">01 · Racing</p>
       <h2 id="racing-h">The Belgian Bomber</h2>
-      <p class="lead">Quinten Bossche is a factory stand-up jetski racer from Ostend, Belgium. He races the UIM-ABP Aquabike Ski Division GP1, the top stand-up class, across the European and World Championships, and the biggest international events such as the IJSBA World Finals at Lake Havasu and the yearly King's Cup in Thailand.</p>
-      <p class="lead lead-2">He won his first race at six and went on to become a multiple National, European and World Champion. The mission hasn't changed: beat the best in the world, then pass that speed on.</p>
+      <div class="bio">
+        <p class="lead">I'm Quinten Bossche, a professional jetski racer from Ostend, Belgium.</p>
+        <p class="lead">I compete in the UIM-ABP Aquabike Ski Division GP1 class, as well as the IJSBA Pro Ski GP, the premier classes of stand-up jetski racing.</p>
+        <p class="lead">With the UIM-ABP World Championship, we travel and race all over the world, competing against the biggest teams and the best riders on the planet. I also compete in the European Championships and at some of the most prestigious events, such as the IJSBA World Finals at Lake Havasu and the annual King's Cup in Thailand.</p>
+        <p class="lead">I started riding when I was just 4 years old, won my first race at six and went on to become a multiple National, European and World Champion.</p>
+        <p class="lead">Throughout my career, my mission hasn't changed: to compete against the best in the world, push the limits of the sport and myself, then pass that speed on to the next generation of racers.</p>
+      </div>
       <figure class="feature reveal"><picture><source type="image/webp" srcset="assets/photos/race-spray-buoy-800.webp 800w, assets/photos/race-spray-buoy-1600.webp 1600w" sizes="(min-width:1100px) 1040px, 94vw"><img src="assets/photos/race-spray-buoy-1600.jpg" srcset="assets/photos/race-spray-buoy-800.jpg 800w, assets/photos/race-spray-buoy-1600.jpg 1600w" sizes="(min-width:1100px) 1040px, 94vw" width="1600" height="1067" alt="Quinten Bossche attacking a turn buoy on his stand-up race ski, spray flying off the hull" loading="lazy" decoding="async"></picture></figure>
       <figure class="portrait reveal"><picture><source type="image/webp" srcset="assets/photos/portrait-studio-600.webp 600w, assets/photos/portrait-studio-1200.webp 1200w" sizes="(min-width:700px) 340px, 72vw"><img src="assets/photos/portrait-studio-600.jpg" srcset="assets/photos/portrait-studio-600.jpg 600w, assets/photos/portrait-studio-1200.jpg 1200w" sizes="(min-width:700px) 340px, 72vw" width="600" height="750" alt="Portrait of Quinten Bossche in his race vest, holding his helmet" loading="lazy" decoding="async"></picture></figure>
+      <!-- Dec 2026: Quinten asked for the "every day… dream" quote under the portrait to go; no replacement text was given. Old markup kept here:
       <figure class="pull reveal">
         <blockquote><p>“I still enjoy it every day. I'm living my little boy's dream.”</p></blockquote>
         <figcaption>Quinten Bossche #98</figcaption>
       </figure>
+      -->
       <dl class="facts">
         <div><dt>Home</dt><dd>Ostend, Belgium</dd></div>
         <div><dt>Number</dt><dd>#98</dd></div>
-        <div><dt>Class</dt><dd>UIM-ABP Aquabike Ski Division GP1</dd></div>
-        <div><dt>Team</dt><dd>QB1 Racing, his own team. He builds and sets up race skis and coaches young riders</dd></div>
-        <div><dt>Race ski</dt><dd>Fast Powersports GP1, prepared in-house</dd></div>
-        <div><dt>Titles</dt><dd>Multiple World Champion · UIM-ABP 2017 · 2024 · 2026 · around 20 world titles</dd></div>
-        <div><dt>2026 season</dt><dd>Portugal · Hungary · France · China · Italy</dd></div>
+        <div><dt>Class</dt><dd class="stack"><span>UIM-ABP Aquabike Ski Division GP1</span><span>IJSBA Pro Ski GP</span></dd></div>
+        <div class="f-team"><dt>Team</dt><dd><strong class="f-name">QB1 Racing</strong>
+          <ul class="f-list">
+            <li>Delivering race-proven machinery built to compete at the highest level</li>
+            <li>Developing the next generation of talent by sharing knowledge, experience and race mentality</li>
+          </ul></dd></div>
+        <div><dt>Race ski</dt><dd class="stack"><span>Fast Powersports F16</span><span>Aftermarket race hull</span></dd></div>
+        <div><dt>Titles</dt><dd class="stack"><span>7× Pro World Champion</span><span>1× Pro Slalom World Champion</span><span>3× King's Cup Winner</span><span>2× World Series Champion</span></dd></div>
       </dl>
 
       <div class="journey" id="journey">
         <h3 class="sub">The road to a perfect 2026</h3>
         <ol class="tl" id="timeline">
           <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-card"><span class="tl-year">Age 6</span><h4>First race, first win</h4>
+            <div class="tl-card"><div class="tl-ph" role="img" aria-label="Photo of Quinten at age 6: coming soon"><span>Photo coming soon</span><small>Age 6</small></div><span class="tl-year">Age 6</span><h4>First race, first win</h4>
               <p>A kid from the Belgian coast wins his first competition. The start of a life spent racing the best riders on the planet.</p></div></li>
           <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-card"><picture><source type="image/webp" srcset="assets/photos/gp1-2017-800.webp 800w, assets/photos/gp1-2017-1600.webp 1600w" sizes="(min-width:860px) 420px, 92vw"><img src="assets/photos/gp1-2017-800.jpg" srcset="assets/photos/gp1-2017-800.jpg 800w, assets/photos/gp1-2017-1600.jpg 1600w" sizes="(min-width:860px) 420px, 92vw" width="800" height="521" alt="Quinten Bossche on his #98 race ski during the 2017 season" loading="lazy" decoding="async" class="tl-img"></picture><span class="tl-year">2017</span><h4>World Champion</h4>
+            <div class="tl-card"><picture><source type="image/webp" srcset="assets/photos/sharjah-2017-podium-800.webp 800w, assets/photos/sharjah-2017-podium-1600.webp 1600w" sizes="(min-width:860px) 420px, 92vw"><img src="assets/photos/sharjah-2017-podium-800.jpg" srcset="assets/photos/sharjah-2017-podium-800.jpg 800w, assets/photos/sharjah-2017-podium-1600.jpg 1600w" sizes="(min-width:860px) 420px, 92vw" width="800" height="541" alt="Quinten Bossche #98 on the top step of the podium at the 2017 Aquabike World Championship Grand Prix of Sharjah" loading="lazy" decoding="async" class="tl-img"></picture><span class="tl-year">2017</span><h4>World Champion</h4>
               <p>His first UIM-ABP Aquabike world title in Ski Division GP1, the top stand-up class.</p></div></li>
           <li class="tl-item tl-low reveal"><span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-card"><span class="tl-year">2019</span><h4>The crash</h4>
@@ -106,11 +115,11 @@
               <p>The comeback lands on the same lake: four motos, four wins in Pro Ski Grand Prix at the WGP#1 World Series round in Lake Havasu.</p>
               <a class="tl-src" href="https://jetski-worldseries.com/news21-48EN.html" target="_blank" rel="noopener noreferrer">Race report ↗</a></div></li>
           <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-card"><span class="tl-year">2024</span><h4>World Champion again</h4>
+            <div class="tl-card"><div class="tl-ph" role="img" aria-label="Photo from 2024: coming soon"><span>Photo coming soon</span><small>2024</small></div><span class="tl-year">2024</span><h4>World Champion again</h4>
               <p>A clean sweep of all three motos at the first ever Grand Prix of Vietnam sets up his second UIM-ABP world title.</p>
               <a class="tl-src" href="https://www.aquabike.net/news/2024/bossche-bossche-bossche-quinten-stars-in-vietnam" target="_blank" rel="noopener noreferrer">“Bossche, Bossche, Bossche” ↗</a></div></li>
           <li class="tl-item tl-peak reveal"><span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-card"><span class="tl-year">2026</span><h4>His best season yet</h4>
+            <div class="tl-card"><div class="tl-ph" role="img" aria-label="Photo from 2026: coming soon"><span>Photo coming soon</span><small>2026</small></div><span class="tl-year">2026</span><h4>His best season yet</h4>
               <p>15 motos, 15 wins across the 2026 season. UIM-ABP World and European Champion, Ski Division GP1: a multiple world champion at the top of his game.</p>
               <a class="tl-src" href="#results">See every moto ↓</a></div></li>
         </ol>
@@ -122,7 +131,6 @@
     <div class="wrap">
       <p class="eyebrow">Intro</p>
       <h2 id="reel-h">This is #98</h2>
-      <p class="lead">Multiple World Champion. 2026: 15 wins from 15, his best season yet.</p>
       <div class="reel-frame reveal" id="reelFrame">
         <video class="reel-video" id="reelVideo" muted loop playsinline webkit-playsinline preload="none"
                poster="media/qb-intro-poster-1080p.jpg" width="1920" height="1080"
@@ -147,7 +155,7 @@
       </svg>
       <p class="eyebrow">02 · Results</p>
       <h2 id="results-h">A perfect 2026</h2>
-      <p class="lead">The 2026 season, his best yet: 15 motos, 15 wins, every point on offer, <strong>375 of 375</strong>. On top of around 20 world titles in his career.</p>
+      <!-- Dec 2026: removed at Quinten's request: "The 2026 season, his best yet: 15 motos, 15 wins, every point on offer, 375 of 375. On top of around 20 world titles in his career." -->
 
       <div class="recap-top" id="recap">
         <figure class="ring-wrap">
@@ -247,11 +255,42 @@
         <p class="recap-status" id="recapStatus" aria-live="polite">Tap any moto for details.</p>
       </div>
 
+      <!-- Dec 2026: old titles cards replaced by the honours board below (kept for reference):
       <ul class="titles" aria-label="Titles">
         <li><span class="ti-big">Multiple World Champion</span><span class="ti-cap">around 20 world titles across his career</span></li>
         <li><span class="ti-big">2017 · 2024 · 2026</span><span class="ti-cap">UIM-ABP Aquabike World Champion, Ski Division GP1</span></li>
         <li><span class="ti-big">2026</span><span class="ti-cap">UIM-ABP Aquabike European Champion, Ski Division GP1</span></li>
       </ul>
+      -->
+      <section class="honours" id="honours" aria-labelledby="honours-h">
+        <p class="eyebrow">Honours</p>
+        <h3 id="honours-h" class="honours-title">Multiple World Champion</h3>
+        <div class="hon-grid">
+          <article class="hon hon-world">
+            <h4>World</h4>
+            <dl>
+              <div><dt>IJSBA Pro Ski GP</dt><dd><b>2018</b><b>2021</b><b>2023</b><b>2024</b></dd></div>
+              <div><dt>UIM-ABP Ski GP1</dt><dd><b>2017</b><b>2024</b><b>2026</b></dd></div>
+              <div><dt>UIM-ABP Slalom Ski GP</dt><dd><b>2025</b></dd></div>
+            </dl>
+          </article>
+          <article class="hon">
+            <h4>King's Cup Thailand</h4>
+            <dl><div><dt>Pro Ski GP</dt><dd><b>2020</b><b>2022</b><b>2025</b></dd></div></dl>
+          </article>
+          <article class="hon">
+            <h4>World Series</h4>
+            <dl><div><dt>WGP1 Pro Ski GP</dt><dd><b>2020</b><b>2021</b></dd></div></dl>
+          </article>
+          <article class="hon hon-eu">
+            <h4>European</h4>
+            <dl>
+              <div><dt>IJSBA Pro Ski GP</dt><dd><b>2018</b><b>2019</b><b>2021</b></dd></div>
+              <div><dt>UIM-ABP Ski GP1</dt><dd><b>2020</b><b>2026</b></dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
 
       <p class="src">Sources: official UIM-ABP Aquabike circuit standings, Ski Division GP1, on <a href="https://www.aquabike.net/riders/2026/quinten-bossche" target="_blank" rel="noopener noreferrer">aquabike.net</a> (UIM), as shared in <a href="https://www.instagram.com/quintenbossche98/" target="_blank" rel="noopener noreferrer">@quintenbossche98</a>’s Instagram story.</p>
     </div>
@@ -380,12 +419,12 @@
   </div>
 </div>
 
-<script src="js/videos.js?v=19" defer></script>
-<script src="js/particles.js?v=19" defer></script>
-<script src="js/hero-fx.js?v=19" defer></script>
-<script src="js/main.js?v=19" defer></script>
-<script src="js/recap.js?v=19" defer></script>
-<script src="js/story.js?v=19" defer></script>
-<script src="js/reel.js?v=19" defer></script>
+<script src="js/videos.js?v=20" defer></script>
+<script src="js/particles.js?v=20" defer></script>
+<script src="js/hero-fx.js?v=20" defer></script>
+<script src="js/main.js?v=20" defer></script>
+<script src="js/recap.js?v=20" defer></script>
+<script src="js/story.js?v=20" defer></script>
+<script src="js/reel.js?v=20" defer></script>
 </body>
 </html>

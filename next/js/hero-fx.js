@@ -62,25 +62,32 @@
     var d = this.dpr, h = this.home, c = document.createElement("canvas");
     c.width = this.c.width; c.height = this.c.height;
     var x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0);
-    // shadow-only layer: draw the logo far off-canvas and offset its shadow back into view
+    // shadow-only layer: draw the logo with its shadow, then cut the logo itself back out (v20: the old far-off-canvas
+    // offset trick left a dark smudge in the corner of the now larger, padded canvas)
     var sc = document.createElement("canvas"); sc.width = c.width; sc.height = c.height;
-    var sx = sc.getContext("2d"), off = 10000;
-    sx.shadowColor = "rgba(0,0,0,.5)"; sx.shadowBlur = 24 * d; sx.shadowOffsetX = off * d; sx.shadowOffsetY = 6 * d;
-    sx.setTransform(d, 0, 0, d, 0, 0); sx.drawImage(this.img, h.x - off, h.y, h.w, h.h);
+    var sx = sc.getContext("2d");
+    sx.setTransform(d, 0, 0, d, 0, 0);
+    sx.shadowColor = "rgba(0,0,0,.5)"; sx.shadowBlur = 24 * d; sx.shadowOffsetX = 0; sx.shadowOffsetY = 6 * d;
+    sx.drawImage(this.img, h.x, h.y, h.w, h.h);
+    sx.shadowColor = "transparent"; sx.shadowBlur = 0; sx.shadowOffsetY = 0;
+    sx.globalCompositeOperation = "destination-out"; sx.drawImage(this.img, h.x, h.y, h.w, h.h);
+    sx.globalCompositeOperation = "source-over";
     this.shadow = sc;
-    x.drawImage(sc, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);
-    x.save(); x.shadowColor = "rgba(255,255,255,.65)"; x.shadowBlur = 1.5 * d;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(sc, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);   // v20: draw the 1:1 device-pixel shadow layer unscaled (was drawn at dpr x on retina)
+    var rimC = this.o.rim === false ? "rgba(255,255,255,0)" : "rgba(255,255,255,.65)";
+    x.save(); x.shadowColor = rimC; x.shadowBlur = 1.5 * d;
     x.drawImage(this.img, h.x, h.y, h.w, h.h); x.restore();
     this.rest = c;
     var cc = document.createElement("canvas"); cc.width = c.width; cc.height = c.height;
     var cx = cc.getContext("2d"); cx.setTransform(d, 0, 0, d, 0, 0);
-    cx.shadowColor = "rgba(255,255,255,.65)"; cx.shadowBlur = 1.5 * d; cx.drawImage(this.img, h.x, h.y, h.w, h.h);
+    cx.shadowColor = rimC; cx.shadowBlur = 1.5 * d; cx.drawImage(this.img, h.x, h.y, h.w, h.h);
     this.crisp = cc;
     var L = document.createElement("canvas"); L.width = c.width; L.height = c.height; this.layer = L; this.lctx = L.getContext("2d");
   };
   P.sample = function () {
     var h = this.home, iw = this.img.naturalWidth || 2664, ih = this.img.naturalHeight || 680;
-    var sw = Math.max(2, Math.round(h.w * 2)), sh = Math.max(2, Math.round(h.h * 2)); // 2 samples per css px
+    var sq = this.o.sampleQ || 2;                                  // samples per css px (2 for the logo, 3 for the thin script name)
+    var sw = Math.max(2, Math.round(h.w * sq)), sh = Math.max(2, Math.round(h.h * sq));
     var off = document.createElement("canvas"); off.width = sw; off.height = sh;
     var o = off.getContext("2d", { willReadFrequently: true });
     o.drawImage(this.img, 0, 0, sw, sh);
@@ -112,7 +119,7 @@
       this.hx[i] = this.x[i] = h.x + pts[i * 3] * h.w; this.hy[i] = this.y[i] = h.y + pts[i * 3 + 1] * h.h;
       this.ci[i] = Math.min(255, pts[i * 3 + 2]); this.z[i] = Math.random() * 2 - 1; this.seed[i] = Math.random(); this.ramp[i] = 1;
     }
-    this.gap = step / 2; this.psize = Math.max(1, step / 2 * 1.15);     // css px, enough overlap to read as solid
+    this.gap = step / sq; this.psize = Math.max(1, step / sq * 1.15);     // css px, enough overlap to read as solid
     // bucket styles: palette colour x 4 heat levels (heat lerps toward hot white, like igloo's speed glow)
     this.styles = [];
     for (i = 0; i < pal.length && i < 256; i++) {
