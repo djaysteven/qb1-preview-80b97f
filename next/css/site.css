@@ -529,3 +529,25 @@ html{background:#0B0B14}
   .hero-center>.wordmark{gap:26px}
   .hero-center .wm-num{font-size:clamp(50px,14vw,64px)}
 }
+
+/* ===== Dec 13 2026 (v22): official #98 mark, King's Cup 2025 showcase, 4 sponsors ===== */
+.hero-center .wm-mark{display:block;line-height:0;-webkit-text-stroke:0;text-shadow:none}
+.hero-center .wm-mark img{display:block;width:clamp(150px,15vw,230px);height:auto;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(0,0,0,.45))}
+@media (max-width:640px){.hero-center .wm-mark img{width:clamp(132px,38vw,168px)}}
+.kc{margin:34px auto 8px;max-width:1040px;text-align:center}
+.kc-lead{margin:-4px auto 16px;color:var(--muted);font-size:15px}
+.kc-grid{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){.kc-grid{grid-template-columns:1fr 1fr}}
+.kc-grid .ph{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in}
+.kc-grid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
+.kc-grid .ph:hover img,.kc-grid .ph:focus-visible img{transform:scale(1.03)}
+.kc-cap{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:rgba(10,12,16,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(247,148,58,.45)}
+.logos.logos-4{max-width:1040px;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:980px){.logos.logos-4{grid-template-columns:repeat(4,1fr)}}
+.logos-4 li>a{min-height:118px;padding:22px 20px}
+.logos-4 img{max-width:min(100%,210px);max-height:64px;opacity:.92}
+@media (max-width:420px){.logos-4 li>a{min-height:100px;padding:18px 14px}.logos-4 img{max-height:52px}}
+.logos-4 a[href*="fastpowersports"]{padding-left:12px;padding-right:12px}
+.logos-4 a[href*="fastpowersports"] img{max-width:100%;max-height:none;width:min(100%,250px)}
+.hero-center>.wordmark+.kicker{margin-top:clamp(8px,1.4vh,14px)}

@@ -34,7 +34,7 @@
 (function () {
   "use strict";
   var lb = document.getElementById("lightbox"); if (!lb) return;
-  var btns = [].slice.call(document.querySelectorAll("#photoStrip .ph"));
+  var btns = [].slice.call(document.querySelectorAll("#photoStrip .ph, .kc-grid .ph"));
   var img = document.getElementById("lbImg"), src = document.getElementById("lbSrc"), cap = document.getElementById("lbCap");
   var i = 0, last = null, x0 = null;
   function show(n) {
